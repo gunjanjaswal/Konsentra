@@ -7,9 +7,10 @@
 Give visitors a real choice about cookies, and keep tracking scripts on hold until they say yes.
 
 ![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
+![Tested up to](https://img.shields.io/badge/Tested%20up%20to-7.2-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL%20v2-3DA639?style=for-the-badge&logo=gnu&logoColor=white)
-![Version](https://img.shields.io/badge/Version-1.1.1-2F80ED?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.2.0-2F80ED?style=for-the-badge)
 ![No Dependencies](https://img.shields.io/badge/Dependencies-none-FF6B6B?style=for-the-badge)
 
 </div>
@@ -32,14 +33,18 @@ No external calls. No account. No upsell wall in front of the basics.
 | 📍 **Flexible placement** | Bottom bar, top bar, or a tidy corner box |
 | ↩️ **Reopen anytime** | A shortcode lets visitors change their mind whenever they want |
 | 🔒 **Privacy by default** | Optional consent logging stores a hashed IP only, never the raw address |
+| 📋 **Consent records** | See totals for Accept all, Reject all and custom choices, browse the latest 50 decisions, download the full log as CSV, or clear it |
+| 📡 **Google Consent Mode v2** | Sets Google's consent default to denied before your tags load, then updates it to match the visitor's choice |
 | 🌍 **Translation ready** | Every string is localised, with a bundled `.pot` file |
 | 🧹 **Clean uninstall** | Removes everything it created, single site or multisite |
 
 ## 📦 Installation
 
+Requires WordPress 5.8 or later (tested up to 7.2) and PHP 7.2 or later.
+
 **From your dashboard**
 
-1. Go to **Plugins → Add New** and upload the plugin zip.
+1. Go to **Plugins → Add New** and search for Konsentra, or download the zip from [WordPress.org](https://wordpress.org/plugins/konsentra/) and upload it.
 2. Activate it.
 3. Head to **Settings → Konsentra** to make it yours.
 
@@ -67,6 +72,19 @@ Any script you want gated behind consent gets a `text/plain` type and a category
 ```
 
 Categories you can use: `functional`, `analytics`, `marketing`. Strictly necessary cookies always run.
+
+## 📡 Google Consent Mode v2
+
+Turn on **Google Consent Mode v2** under Script blocking. Konsentra then sets the consent default to denied in the page head, before your Google tags load, and sends an update once the visitor makes a choice.
+
+- Analytics maps to `analytics_storage`
+- Marketing maps to `ad_storage`, `ad_user_data` and `ad_personalization`
+
+## 📋 Consent records
+
+Switch on consent logging in the **Consent records** card and Konsentra keeps a record of each choice: the time, a hashed IP and the categories agreed to. The same card shows how many visitors picked Accept all, Reject all or a custom mix, and lists the latest 50 decisions.
+
+**Download CSV** exports the full log. Any cell a spreadsheet could read as a formula is escaped. **Clear log** deletes every stored record after you confirm.
 
 ## 🧩 Shortcode
 
@@ -124,15 +142,16 @@ Konsentra handles the consent side of things: the banner, the categories, and ho
 
 ## 🗺️ Roadmap
 
-- [ ] Consent log viewer and CSV export in the admin
 - [ ] Auto-scan for common third-party scripts
 - [ ] Per-region behaviour (show the banner only where it's required)
-- [ ] Google Consent Mode v2 signals
 - [ ] Import/export of settings
 
 ## 📝 Changelog
 
-The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
+### 1.2.0
+- New: you can now see your consent records. The Consent records card on the settings page shows how many visitors chose Accept all, Reject all or a custom mix, and lists the latest 50 decisions.
+- New: Download CSV exports the full log with exactly what is stored: the time, the hashed IP and the categories agreed to. Cells that a spreadsheet could mistake for a formula are escaped.
+- New: a Clear log button deletes every stored record, after a confirmation prompt.
 
 ### 1.1.1
 - Tested and confirmed compatible with WordPress 7.1.4.
@@ -150,6 +169,22 @@ The full changelog lives in [`readme.txt`](readme.txt). Recent releases:
 ### 1.0.2
 - Housekeeping: refreshed the plugin directory assets. No functional changes.
 
+### 1.0.1
+- Brightened the banner message text for better readability on the dark background.
+
+### 1.0.0
+- First public release
+- Consent banner with bottom, top, and corner placements
+- Accept all, reject all, and a per-category preferences panel
+- Four cookie categories: necessary, functional, analytics, marketing
+- Automatic blocking of tagged scripts until consent is granted
+- Colour picker, custom text, and button labels in the admin
+- `[konsentra_settings]` shortcode to reopen preferences
+- Optional anonymised consent logging (hashed IP only)
+- `konsentra:updated` JavaScript event for developers
+- Translation ready with a bundled `.pot` file
+- Clean uninstall on single site and multisite
+
 ## 🤝 Contributing
 
 Issues and pull requests are welcome. If you find a bug or have an idea, open an issue and let's talk it through.
@@ -165,6 +200,8 @@ Released under the **GPLv2 or later** license. Do what you like with it, just ke
 [![Website](https://img.shields.io/badge/Website-gunjanjaswal.me-2F80ED?style=flat-square&logo=google-chrome&logoColor=white)](https://gunjanjaswal.me)
 [![Email](https://img.shields.io/badge/Email-hello@gunjanjaswal.me-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@gunjanjaswal.me)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
+[![GitHub](https://img.shields.io/badge/GitHub-gunjanjaswal-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/gunjanjaswal)
+[![WordPress.org](https://img.shields.io/badge/WordPress.org-Konsentra-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/konsentra/)
 
 ---
 

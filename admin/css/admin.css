@@ -107,3 +107,26 @@
 .konsentra-admin .cp-footer-credit a {
 	text-decoration: none;
 }
+
+.konsentra-admin .cp-log-totals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 8px 0 12px;
+}
+
+.konsentra-admin .cp-log-totals strong {
+	font-size: 18px;
+	margin-right: 4px;
+}
+
+.konsentra-admin .cp-log-table {
+	margin-top: 8px;
+}
+
+.konsentra-admin .cp-log-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}

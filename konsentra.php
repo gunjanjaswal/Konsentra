@@ -3,9 +3,9 @@
  * Plugin Name:       Konsentra - Cookie Consent Banner
  * Plugin URI:        https://github.com/gunjanjaswal/Konsentra
  * Description:       A lightweight, privacy-first GDPR cookie consent banner with category controls and automatic script blocking until the visitor opts in.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 5.8
- * Tested up to:      7.1
+ * Tested up to:      7.2
  * Requires PHP:      7.2
  * Author:            Gunjan Jaswal
  * Author URI:        https://gunjanjaswal.me
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Current plugin version.
  */
-define( 'KONSENTRA_VERSION', '1.1.1' );
+define( 'KONSENTRA_VERSION', '1.2.0' );
 
 /**
  * Plugin file, directory path and URL helpers.

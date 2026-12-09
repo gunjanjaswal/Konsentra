@@ -5,7 +5,7 @@ Tags: gdpr, cookie consent, cookie banner, privacy, consent
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ Add the `[konsentra_settings]` shortcode anywhere, for example in your footer or
 
 == Changelog ==
 
+= 1.2.0 =
+* New: you can now see your consent records. The Consent records card on the settings page shows how many visitors chose Accept all, Reject all or a custom mix, and lists the latest 50 decisions.
+* New: Download CSV exports the full log with exactly what is stored: the time, the hashed IP and the categories agreed to. Cells that a spreadsheet could mistake for a formula are escaped.
+* New: a Clear log button deletes every stored record, after a confirmation prompt.
+
 = 1.1.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
 
@@ -103,6 +108,9 @@ Add the `[konsentra_settings]` shortcode anywhere, for example in your footer or
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a consent log viewer with totals, a CSV download and a Clear log button on the settings page.
 
 = 1.1.0 =
 Adds Google Consent Mode v2 support so Google Analytics and Ads respect the visitor's cookie choices.

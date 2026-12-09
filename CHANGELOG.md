@@ -4,10 +4,27 @@ All notable changes to Konsentra are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- Consent log viewer under the Consent records card: totals for Accept all, Reject all and Custom, plus the latest 50 decisions.
+- Download CSV of the full consent log (time, hashed IP, categories), with formula-injection guarding on every cell.
+- Clear log button, with a confirmation prompt, to delete every stored record.
+
+## [1.1.1] - 2026-10-28
+
+### Changed
+- Tested and confirmed compatible with WordPress 7.1.4.
+
 ## [1.1.0] - 2026-10-22
 
 ### Added
 - Google Consent Mode v2 support. A new toggle under Script blocking sets the consent default to denied before Google tags load, then updates it to match the visitor's choice. Analytics maps to `analytics_storage`; Marketing maps to `ad_storage`, `ad_user_data` and `ad_personalization`.
+
+## [1.0.4] - 2026-08-13
+
+### Fixed
+- Cleared the "Translation loading was triggered too early" notice in the debug log. The banner was built on `plugins_loaded`, which asked WordPress for translations before they were ready. It now waits for `init`. No change to the banner, settings or front end.
 
 ## [1.0.3] - 2026-08-07
 

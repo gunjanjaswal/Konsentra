@@ -209,6 +209,73 @@ $konsentra_opt = KONSENTRA_OPTION;
 							</td>
 						</tr>
 					</table>
+
+					<?php
+					$konsentra_log    = Konsentra_Admin::get_log();
+					$konsentra_totals = Konsentra_Admin::log_totals( $konsentra_log );
+					$konsentra_labels = array(
+						'accept_all' => __( 'Accept all', 'konsentra' ),
+						'reject_all' => __( 'Reject all', 'konsentra' ),
+						'custom'     => __( 'Custom', 'konsentra' ),
+					);
+					?>
+
+					<?php if ( ! empty( $_GET['konsentra_log_cleared'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only flag set by our own redirect. ?>
+						<div class="notice notice-success inline"><p><?php esc_html_e( 'The consent log has been cleared.', 'konsentra' ); ?></p></div>
+					<?php endif; ?>
+
+					<h3><?php esc_html_e( 'Recorded decisions', 'konsentra' ); ?></h3>
+					<?php if ( 0 === $konsentra_totals['total'] ) : ?>
+						<p class="description"><?php esc_html_e( 'No consent decisions have been recorded yet.', 'konsentra' ); ?></p>
+					<?php else : ?>
+						<ul class="cp-log-totals">
+							<li><strong><?php echo esc_html( number_format_i18n( $konsentra_totals['total'] ) ); ?></strong> <?php esc_html_e( 'Total', 'konsentra' ); ?></li>
+							<?php foreach ( $konsentra_labels as $konsentra_key => $konsentra_label ) : ?>
+								<li><strong><?php echo esc_html( number_format_i18n( $konsentra_totals[ $konsentra_key ] ) ); ?></strong> <?php echo esc_html( $konsentra_label ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+
+						<p class="description">
+							<?php
+							printf(
+								/* translators: %s: number of entries shown. */
+								esc_html__( 'Latest %s entries, newest first. The log keeps the most recent 5,000.', 'konsentra' ),
+								esc_html( number_format_i18n( min( 50, $konsentra_totals['total'] ) ) )
+							);
+							?>
+						</p>
+						<table class="widefat striped cp-log-table">
+							<thead>
+								<tr>
+									<th scope="col"><?php esc_html_e( 'Time', 'konsentra' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Choice', 'konsentra' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Categories', 'konsentra' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Hashed IP', 'konsentra' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( array_reverse( array_slice( $konsentra_log, -50 ) ) as $konsentra_entry ) : ?>
+									<?php
+									if ( ! is_array( $konsentra_entry ) ) {
+										continue;
+									}
+									$konsentra_cats = isset( $konsentra_entry['categories'] ) && is_array( $konsentra_entry['categories'] ) ? $konsentra_entry['categories'] : array();
+									?>
+									<tr>
+										<td><?php echo esc_html( isset( $konsentra_entry['time'] ) ? $konsentra_entry['time'] : '' ); ?></td>
+										<td><?php echo esc_html( $konsentra_labels[ Konsentra_Admin::entry_choice( $konsentra_entry ) ] ); ?></td>
+										<td><?php echo esc_html( implode( ', ', $konsentra_cats ) ); ?></td>
+										<td><code><?php echo esc_html( isset( $konsentra_entry['ip_hash'] ) ? substr( $konsentra_entry['ip_hash'], 0, 12 ) : '' ); ?></code></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+
+						<p class="cp-log-actions">
+							<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=konsentra_export_log' ), 'konsentra_export_log' ) ); ?>"><?php esc_html_e( 'Download CSV', 'konsentra' ); ?></a>
+							<button type="submit" class="button button-link-delete" form="konsentra-clear-log-form"><?php esc_html_e( 'Clear log', 'konsentra' ); ?></button>
+						</p>
+					<?php endif; ?>
 				</div>
 
 			</div>
@@ -263,6 +330,12 @@ $konsentra_opt = KONSENTRA_OPTION;
 		</div>
 
 		<?php submit_button( __( 'Save changes', 'konsentra' ) ); ?>
+	</form>
+
+	<?php // Lives outside the settings form; the Clear log button points here with its form attribute. ?>
+	<form id="konsentra-clear-log-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return window.confirm('<?php echo esc_js( __( 'Delete every stored consent record? This cannot be undone.', 'konsentra' ) ); ?>');">
+		<input type="hidden" name="action" value="konsentra_clear_log" />
+		<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'konsentra_clear_log' ) ); ?>" />
 	</form>
 
 	<p class="cp-footer-credit">
