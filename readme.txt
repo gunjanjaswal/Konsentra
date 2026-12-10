@@ -5,7 +5,7 @@ Tags: gdpr, cookie consent, cookie banner, privacy, consent
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,9 @@ Add the `[konsentra_settings]` shortcode anywhere, for example in your footer or
 
 == Changelog ==
 
+= 1.2.2 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 = 1.2.1 =
 * Security: the consent log now limits how many records a single visitor can add in a short time.
 
@@ -111,6 +114,9 @@ Add the `[konsentra_settings]` shortcode anywhere, for example in your footer or
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Housekeeping release with no feature changes.
 
 = 1.2.1 =
 Security fix release. Please update.
