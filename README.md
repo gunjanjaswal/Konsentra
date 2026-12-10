@@ -10,7 +10,7 @@ Give visitors a real choice about cookies, and keep tracking scripts on hold unt
 ![Tested up to](https://img.shields.io/badge/Tested%20up%20to-7.2-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL%20v2-3DA639?style=for-the-badge&logo=gnu&logoColor=white)
-![Version](https://img.shields.io/badge/Version-1.2.0-2F80ED?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.2.1-2F80ED?style=for-the-badge)
 ![No Dependencies](https://img.shields.io/badge/Dependencies-none-FF6B6B?style=for-the-badge)
 
 </div>
@@ -147,6 +147,9 @@ Konsentra handles the consent side of things: the banner, the categories, and ho
 - [ ] Import/export of settings
 
 ## 📝 Changelog
+
+### 1.2.1
+- Security: the consent log now limits how many records a single visitor can add in a short time.
 
 ### 1.2.0
 - New: you can now see your consent records. The Consent records card on the settings page shows how many visitors chose Accept all, Reject all or a custom mix, and lists the latest 50 decisions.

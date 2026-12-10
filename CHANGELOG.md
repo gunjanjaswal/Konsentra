@@ -4,6 +4,12 @@ All notable changes to Konsentra are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-10
+
+### Security
+
+- The consent log now limits how many records a single visitor can add in a short time.
+
 ## [1.2.0] - 2026-12-10
 
 ### Added

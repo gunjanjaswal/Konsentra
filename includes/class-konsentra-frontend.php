@@ -256,15 +256,25 @@ class Konsentra_Frontend {
 		$allowed  = array( 'necessary', 'functional', 'analytics', 'marketing' );
 		$selected = array_values( array_intersect( $allowed, array_map( 'trim', explode( ',', $raw ) ) ) );
 
-		$log   = get_option( 'konsentra_log', array() );
-		if ( ! is_array( $log ) ) {
-			$log = array();
-		}
-
 		$ip_hash = '';
 		if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
 			$ip      = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
 			$ip_hash = wp_hash( $ip );
+		}
+
+		// Cap records per visitor IP in each 10 minute window, so one client
+		// cannot flood the log and push out real records.
+		$window = 10 * MINUTE_IN_SECONDS;
+		$bucket = 'konsentra_rl_' . md5( $ip_hash . '|' . (int) floor( time() / $window ) );
+		$count  = (int) get_transient( $bucket );
+		if ( $count >= 20 ) {
+			wp_send_json_error( null, 429 );
+		}
+		set_transient( $bucket, $count + 1, $window );
+
+		$log   = get_option( 'konsentra_log', array() );
+		if ( ! is_array( $log ) ) {
+			$log = array();
 		}
 
 		$log[] = array(
